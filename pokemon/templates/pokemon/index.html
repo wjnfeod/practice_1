@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Pokemon API</title>
+</head>
+<body>
+
+    <h1>Мир покемонов</h1>
+
+    <h2>Поиск покемона</h2>
+
+    <form method="GET">
+        <input type="text" name="name" placeholder="Введите имя покемона">
+        <button type="submit">Найти</button>
+    </form>
+
+    {% if pokemon_info %}
+        <h2>Информация о покемоне</h2>
+
+        <p>Имя: {{ pokemon_info.name }}</p>
+        <p>Вес: {{ pokemon_info.weight }}</p>
+        <p>Рост: {{ pokemon_info.height }}</p>
+
+        <h3>Типы:</h3>
+        <ul>
+            {% for item in pokemon_info.types %}
+                <li>{{ item.type.name }}</li>
+            {% endfor %}
+        </ul>
+
+        <h3>Способности:</h3>
+        <ul>
+            {% for item in pokemon_info.abilities %}
+                <li>{{ item.ability.name }}</li>
+            {% endfor %}
+        </ul>
+
+    {% elif search_name %}
+        <p>Покемон не найден!</p>
+    {% endif %}
+
+    <hr>
+
+    <h2>Первые 20 покемонов</h2>
+
+    <ul>
+        {% for item in pokemon %}
+            <li>{{ item.name }}</li>
+        {% endfor %}
+    </ul>
+
+</body>
+</html>
